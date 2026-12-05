@@ -111,7 +111,7 @@ export function DiscoverPage({
             role="tablist"
             aria-label="Music categories"
           >
-            {DISCOVER_CATEGORIES.map((category) => {
+            {DISCOVER_CATEGORIES.map((category: string) => {
               const active = selectedCategory === category;
               return (
                 <button

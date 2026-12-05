@@ -2,6 +2,11 @@ export type PageId =
   | 'home'
   | 'discover'
   | 'music'
+  | 'african-music'
+  | 'global-music'
+  | 'radio'
+  | 'videos'
+  | 'catalogue'
   | 'communities'
   | 'messages'
   | 'games'
@@ -15,6 +20,9 @@ export interface Track {
   artistName: string;
   album: string;
   genre: string;
+  subRegion?: string;
+  country: string;
+  language?: string;
   durationSec: number;
   plays: number;
   bpm: number;
@@ -24,6 +32,43 @@ export interface Track {
   artworkVariant: 'obsidian' | 'cobalt' | 'violet' | 'cyan' | 'slate' | 'amber';
   releaseYear: number;
   isFeatured?: boolean;
+  marketType: 'African' | 'Global' | 'International';
+}
+
+export interface RadioStation {
+  id: string;
+  name: string;
+  country: string;
+  countryCode: string;
+  region: 'Africa' | 'North America' | 'Europe' | 'Asia' | 'Latin America' | 'Caribbean';
+  genre: string;
+  streamUrl: string;
+  favicon?: string;
+  votes: number;
+  bitrate: number;
+  codec: string;
+  isLive?: boolean;
+}
+
+export interface YouTubeVideoItem {
+  id: string;
+  videoId: string;
+  title: string;
+  channelTitle: string;
+  publishedAt: string;
+  thumbnailUrl: string;
+  region: 'Africa' | 'Global';
+  genre: string;
+  viewsLabel: string;
+}
+
+export interface CatalogueProvider {
+  id: string;
+  name: string;
+  type: 'Major Label' | 'Independent Distributor' | 'Direct-to-Artist' | 'Publisher';
+  status: 'Authorized Architecture Ready' | 'Agreement Pending';
+  catalogSize: string;
+  territories: string;
 }
 
 export interface Artist {
@@ -32,6 +77,7 @@ export interface Artist {
   handle: string;
   specialty: string;
   city: string;
+  country: string;
   followers: number;
   monthlyListeners: number;
   verified: boolean;
@@ -48,6 +94,7 @@ export interface PlaylistItem {
   trackCount: number;
   durationLabel: string;
   category: string;
+  marketType: 'African' | 'Global';
   artworkUrl?: string;
   artworkVariant: 'obsidian' | 'cobalt' | 'violet' | 'cyan' | 'slate' | 'amber';
   trackIds: string[];

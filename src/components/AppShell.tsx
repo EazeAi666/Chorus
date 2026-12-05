@@ -1,8 +1,11 @@
 import { type ReactNode, useState } from 'react';
 import {
   Compass,
+  Disc,
   Disc3,
   Gamepad2,
+  Globe,
+  Globe2,
   Home,
   Menu,
   MessageSquare,
@@ -10,6 +13,7 @@ import {
   Search,
   User,
   Users,
+  Video,
   X,
 } from 'lucide-react';
 import type { PageId, UserProfile } from '../types/platform';
@@ -29,8 +33,12 @@ const NAV_ITEMS: Array<{
   icon: typeof Home;
 }> = [
   { id: 'home', label: 'Home', icon: Home },
+  { id: 'african-music', label: 'African Music', icon: Globe },
+  { id: 'global-music', label: 'Global Music', icon: Globe2 },
+  { id: 'radio', label: 'Radio', icon: Radio },
+  { id: 'videos', label: 'Music Videos', icon: Video },
   { id: 'discover', label: 'Discover', icon: Compass },
-  { id: 'music', label: 'Music', icon: Disc3 },
+  { id: 'catalogue', label: 'Streaming Arch', icon: Disc },
   { id: 'communities', label: 'Communities', icon: Users },
   { id: 'messages', label: 'Messages', icon: MessageSquare },
   { id: 'games', label: 'Games', icon: Gamepad2 },

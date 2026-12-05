@@ -19,14 +19,19 @@ import {
   MOCK_QUIZ_QUESTIONS,
   MOCK_TRACKS,
 } from './data/mockData';
+import { AfricanMusicPage } from './pages/AfricanMusicPage';
+import { CatalogueArchitecturePage } from './pages/CatalogueArchitecturePage';
 import { CommunitiesPage } from './pages/CommunitiesPage';
 import { DiscoverPage } from './pages/DiscoverPage';
 import { GamesPage } from './pages/GamesPage';
+import { GlobalMusicPage } from './pages/GlobalMusicPage';
 import { HomePage } from './pages/HomePage';
 import { LivePage } from './pages/LivePage';
 import { MessagesPage } from './pages/MessagesPage';
 import { MusicPage } from './pages/MusicPage';
+import { MusicVideosPage } from './pages/MusicVideosPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { RadioPage } from './pages/RadioPage';
 import type {
   ActivityItem,
   Artist,
@@ -355,6 +360,34 @@ export default function App() {
             onNavigate={setActivePage}
           />
         )}
+
+        {activePage === 'african-music' && (
+          <AfricanMusicPage
+            tracks={MOCK_TRACKS}
+            user={user}
+            currentTrackId={currentTrack.id}
+            isPlaying={isPlaying}
+            onPlayTrack={handlePlayTrack}
+            onToggleFavorite={handleToggleFavorite}
+          />
+        )}
+
+        {activePage === 'global-music' && (
+          <GlobalMusicPage
+            tracks={MOCK_TRACKS}
+            user={user}
+            currentTrackId={currentTrack.id}
+            isPlaying={isPlaying}
+            onPlayTrack={handlePlayTrack}
+            onToggleFavorite={handleToggleFavorite}
+          />
+        )}
+
+        {activePage === 'radio' && <RadioPage />}
+
+        {activePage === 'videos' && <MusicVideosPage />}
+
+        {activePage === 'catalogue' && <CatalogueArchitecturePage />}
 
         {activePage === 'discover' && (
           <DiscoverPage
